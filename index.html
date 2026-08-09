@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>Abdul Ahad ❤️ Falak</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  min-height:100vh;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:
+    radial-gradient(circle at 20% 15%,#573579 0%,transparent 30%),
+    radial-gradient(circle at 80% 75%,#6e3152 0%,transparent 30%),
+    linear-gradient(135deg,#0c0918,#21132d,#090711);
+}
+
+.app{
+  height:100vh;
+  max-width:520px;
+  margin:auto;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.progress{
+  position:fixed;
+  right:14px;
+  top:14px;
+  z-index:50;
+  padding:7px 14px;
+  border-radius:20px;
+  background:#ffffff18;
+  border:1px solid #ffffff25;
+}
+
+.scene{
+  position:absolute;
+  width:calc(100% - 25px);
+  max-height:90vh;
+  overflow:auto;
+  padding:28px 20px;
+  border-radius:28px;
+  background:#151221ee;
+  border:1px solid #ffffff20;
+  box-shadow:0 20px 70px #0009;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transform:scale(.88) translateY(20px);
+  transition:.6s;
+}
+
+.scene.active{
+  opacity:1;
+  pointer-events:auto;
+  transform:scale(1) translateY(0);
+}
+
+.scene::-webkit-scrollbar{
+  display:none;
+}
+
+h1,h2,h3{
+  color:#ff7196;
+}
+
+.btn{
+  border:0;
+  border-radius:50px;
+  padding:14px 27px;
+  margin-top:17px;
+  color:white;
+  font-weight:bold;
+  background:linear-gradient(135deg,#ff789c,#e83f69);
+  box-shadow:0 8px 25px #e83f6955;
+  cursor:pointer;
+}
+
+.btn:active{
+  transform:scale(.94);
+}
+
+.input{
+  width:100%;
+  padding:14px 18px;
+  margin-top:18px;
+  border-radius:50px;
+  border:1px solid #ffffff30;
+  background:#ffffff12;
+  color:white;
+  outline:none;
+  text-align:center;
+}
+
+.error{
+  color:#ff829f;
+  margin-top:8px;
+  min-height:20px;
+  opacity:0;
+}
+
+.error.show{
+  opacity:1;
+}
+
+/* COUPLE IMAGE */
+
+.couple-box{
+  margin:18px auto;
+  border-radius:22px;
+  overflow:hidden;
+  border:2px solid #ffffff25;
+  background:#000;
+  box-shadow:0 15px 40px #0008;
+}
+
+.couple-box img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+/* FINGERPRINT */
+
+.finger{
+  width:125px;
+  height:125px;
+  margin:25px auto 10px;
+  border:3px dashed #ff7196;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#ff719610;
+  box-shadow:0 0 30px #ff719644;
+  animation:pulse 1.7s infinite;
+  cursor:pointer;
+}
+
+.finger-icon{
+  font-size:45px;
+}
+
+.finger small{
+  font-size:10px;
+  color:#ff7196;
+  font-weight:bold;
+}
+
+/* CERTIFICATE */
+
+.certificate{
+  background:#fffdf4;
+  color:#443720;
+  border:8px double #c9a53a;
+  border-radius:12px;
+  padding:22px 14px;
+  box-shadow:inset 0 0 30px #c9a53a30;
+}
+
+.certificate h2{
+  color:#80651e;
+  font-family:Georgia,serif;
+  letter-spacing:1px;
+}
+
+.cert-text{
+  color:#777;
+  margin-top:10px;
+  font-size:13px;
+}
+
+.names{
+  color:#e83f69;
+  font-family:cursive;
+  font-size:30px;
+  font-weight:bold;
+  margin:20px 0;
+}
+
+.signatures{
+  display:flex;
+  justify-content:space-around;
+  border-top:1px dashed #aaa;
+  margin-top:20px;
+  padding-top:12px;
+  font-family:cursive;
+}
+
+/* LETTER */
+
+.paper{
+  background:
+    linear-gradient(135deg,#e8cb99,#c99c59);
+  color:#392719;
+  padding:28px 22px;
+  border-radius:15px;
+  text-align:left;
+  font-family:cursive;
+  font-size:20px;
+  line-height:1.55;
+  box-shadow:
+    inset 0 0 35px #70481d66,
+    0 10px 30px #0007;
+}
+
+.paper h2{
+  text-align:center;
+  color:#49311e;
+  margin-bottom:12px;
+}
+
+/* QUESTION */
+
+.question{
+  padding:25px 18px;
+  border-radius:24px;
+  background:#ffffff0d;
+  border:1px solid #ffffff18;
+}
+
+.choice{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  min-height:110px;
+}
+
+#noBtn{
+  background:linear-gradient(135deg,#888,#555);
+}
+
+.success{
+  display:none;
+}
+
+.success.show{
+  display:block;
+  animation:pop .5s;
+}
+
+.float-heart{
+  position:fixed;
+  bottom:-30px;
+  pointer-events:none;
+  z-index:100;
+  animation:floatUp 5s linear forwards;
+}
+
+@keyframes pulse{
+  50%{
+    transform:scale(1.08);
+    box-shadow:0 0 45px #ff719677;
+  }
+}
+
+@keyframes pop{
+  from{
+    opacity:0;
+    transform:scale(.5);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes floatUp{
+  to{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress">1/5</div>
+
+<div class="app">
+
+<!-- SCENE 1 -->
+
+<section class="scene active" id="scene1">
+
+  <div style="font-size:60px">💌</div>
+
+  <h2>A Little Surprise For You</h2>
+
+  <p style="margin-top:8px">
+    Only someone special can open this... ✨
+  </p>
+
+  <input
+    id="password"
+    class="input"
+    type="password"
+    placeholder="Enter secret password"
+  >
+
+  <div class="error" id="error">
+    Wrong password 😄 Try again!
+  </div>
+
+  <button class="btn" onclick="checkPassword()">
+    Open ❤️
+  </button>
+
+</section>
+
+
+<!-- SCENE 2 -->
+
+<section class="scene" id="scene2">
+
+  <h2>Abdul Ahad & Falak</h2>
+
+  <p style="margin-top:8px">
+    Something special is waiting for you... ❤️
+  </p>
+
+  <div class="couple-box">
+    <img
+      src="oggy-olivia.jpg"
+      alt="Oggy and Olivia"
+    >
+  </div>
+
+  <div
+    class="finger"
+    onclick="scanFinger()"
+  >
+
+    <div class="finger-icon">☝️</div>
+
+    <small>
+      PUT YOUR FINGER HERE ❤️
+    </small>
+
+  </div>
+
+  <p
+    id="scanText"
+    style="color:#ff7196;font-weight:bold"
+  >
+    Touch the circle to continue
+  </p>
+
+</section>
+
+
+<!-- SCENE 3 -->
+
+<section class="scene" id="scene3">
+
+  <div style="font-size:50px">
+    💍🌸
+  </div>
+
+  <div class="certificate">
+
+    <h2>
+      MARRIAGE CERTIFICATE
+    </h2>
+
+    <p class="cert-text">
+      This certificate celebrates the
+      beginning of a beautiful new chapter.
+    </p>
+
+    <div class="names">
+      Abdul Ahad ❤️ Falak
+    </div>
+
+    <p>
+      <b>Date:</b> 09 August 2026
+    </p>
+
+    <div class="signatures">
+
+      <span>
+        Abdul Ahad<br>
+        Signature
+      </span>
+
+      <span>
+        Falak<br>
+        Signature
+      </span>
+
+    </div>
+
+  </div>
+
+  <p style="margin-top:17px">
+    And so, a beautiful new chapter begins... 💍❤️
+  </p>
+
+  <button class="btn" onclick="goToScene(4)">
+    Continue →
+  </button>
+
+</section>
+
+
+<!-- SCENE 4 -->
+
+<section class="scene" id="scene4">
+
+  <h2 style="margin-bottom:15px">
+    A Little Letter For You 🍂
+  </h2>
+
+  <div class="paper">
+
+    <h2>
+      Dear Falak ❤️
+    </h2>
+
+    <p>
+      Sometimes a person quietly becomes an
+      important part of your story without even
+      realizing it. 🌸 You can make ordinary
+      moments feel special, and even the smallest
+      conversations can become memories worth
+      keeping. ❤️ I hope our journey is filled with
+      smiles, kindness, understanding and countless
+      beautiful moments. ✨ I hope we always support
+      each other's dreams, celebrate little
+      achievements, and stay there for each other
+      when days are difficult. 🫶 Life will bring
+      many chapters, but I hope the good ones become
+      unforgettable memories for both of us. 🌙
+      Thank you for being a special part of this
+      little story. 💕 This website may only be
+      made of code, but the thought behind it is
+      simple: sometimes a few words can make
+      someone smile. 😊 So keep smiling, keep being
+      yourself, and always remember that you are
+      special. ❤️✨
+    </p>
+
+  </div>
+
+  <button
+    class="btn"
+    onclick="goToScene(5)"
+  >
+    There's One More Thing... 💌
+  </button>
+
+</section>
+
+
+<!-- SCENE 5 -->
+
+<section class="scene" id="scene5">
+
+  <div id="questionArea">
+
+    <div class="question">
+
+      <div style="font-size:60px">
+        💗
+      </div>
+
+      <h2>
+        Falak, ek choti si baat poochun?
+      </h2>
+
+      <p style="margin-top:10px">
+        Iska jawab dil se dena... 👀
+      </p>
+
+      <button
+        class="btn"
+        onclick="showQuestion()"
+      >
+        Haan, poochho 💕
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <div id="realQuestion" style="display:none">
+
+    <div class="question">
+
+      <div style="font-size:50px">
+        🥹❤️
+      </div>
+
+      <h2>
+        Agar tumhari story mein
+        ek person hamesha rahe...
+      </h2>
+
+      <p style="margin-top:12px;font-size:18px">
+        Would you choose
+        <b>Abdul Ahad</b>? ❤️
+      </p>
+
+      <div class="choice">
+
+        <button
+          class="btn"
+          onclick="yesClicked()"
+        >
+          YES ❤️
+        </button>
+
+        <button
+          class="btn"
+          id="noBtn"
+          onclick="moveNo()"
+          onmouseenter="moveNo()"
+        >
+          NO 😄
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div
+    class="success"
+    id="success"
+  >
+
+    <div style="font-size:65px">
+      🎉🥰❤️✨
+    </div>
+
+    <h2>
+      Thank youuu! ❤️🥹
+    </h2>
+
+    <p style="margin-top:10px;font-size:18px">
+      You just made Abdul Ahad smile. 🫶
+    </p>
+
+    <p style="margin-top:8px">
+      Ummmmaaahhhhhhh 😘❤️
+    </p>
+
+    <button
+      class="btn"
+      onclick="location.reload()"
+    >
+      Replay ↻
+    </button>
+
+  </div>
+
+</section>
+
+</div>
+
+
+<script>
+
+const PASSWORD = "love";
+
+let scanning = false;
+
+
+/* SCENE CHANGE */
+
+function goToScene(number){
+
+  document
+    .querySelectorAll(".scene")
+    .forEach(scene=>{
+      scene.classList.remove("active");
+    });
+
+  document
+    .getElementById("scene"+number)
+    .classList.add("active");
+
+  document
+    .getElementById("progress")
+    .innerText = number + "/5";
+
+  if(number === 3){
+    confetti();
+  }
+}
+
+
+/* PASSWORD */
+
+function checkPassword(){
+
+  const value =
+    document
+      .getElementById("password")
+      .value
+      .trim();
+
+  const error =
+    document.getElementById("error");
+
+  if(
+    value.toLowerCase() ===
+    PASSWORD.toLowerCase()
+  ){
+
+    error.classList.remove("show");
+
+    goToScene(2);
+
+  }else{
+
+    error.classList.add("show");
+
+  }
+}
+
+
+document
+  .getElementById("password")
+  .addEventListener("keydown",function(e){
+
+    if(e.key === "Enter"){
+      checkPassword();
+    }
+
+  });
+
+
+/* FINGERPRINT */
+
+function scanFinger(){
+
+  if(scanning) return;
+
+  scanning = true;
+
+  const text =
+    document.getElementById("scanText");
+
+  text.innerText =
+    "Scanning... ❤️";
+
+  setTimeout(()=>{
+
+    text.innerText =
+      "Unlocked! 💍✨";
+
+    confetti();
+
+    setTimeout(()=>{
+      goToScene(3);
+    },900);
+
+  },2200);
+
+}
+
+
+/* QUESTION */
+
+function showQuestion(){
+
+  document
+    .getElementById("questionArea")
+    .style.display = "none";
+
+  document
+    .getElementById("realQuestion")
+    .style.display = "block";
+
+}
+
+
+/* NO BUTTON */
+
+function moveNo(){
+
+  const button =
+    document.getElementById("noBtn");
+
+  const x =
+    Math.random()*180 - 90;
+
+  const y =
+    Math.random()*100 - 50;
+
+  button.style.transform =
+    `translate(${x}px,${y}px)`;
+
+}
+
+
+/* YES */
+
+function yesClicked(){
+
+  document
+    .getElementById("questionArea")
+    .style.display = "none";
+
+  document
+    .getElementById("realQuestion")
+    .style.display = "none";
+
+  document
+    .getElementById("success")
+    .classList.add("show");
+
+  confetti();
+
+  for(let i=0;i<25;i++){
+
+    setTimeout(
+      createHeart,
+      i*90
+    );
+
+  }
+
+}
+
+
+/* HEARTS */
+
+function createHeart(){
+
+  const heart =
+    document.createElement("div");
+
+  heart.className =
+    "float-heart";
+
+  heart.innerText =
+    ["❤️","💗","💕","💖","✨"]
+    [Math.floor(Math.random()*5)];
+
+  heart.style.left =
+    Math.random()*100 + "vw";
+
+  heart.style.fontSize =
+    (18 + Math.random()*22) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },6000);
+
+}
+
+setInterval(createHeart,1200);
+
+
+/* CONFETTI */
+
+function confetti(){
+
+  const symbols =
+    ["🎉","✨","❤️","🌸","💖","🎊"];
+
+  for(let i=0;i<40;i++){
+
+    const item =
+      document.createElement("div");
+
+    item.innerText =
+      symbols[
+        Math.floor(
+          Math.random()*symbols.length
+        )
+      ];
+
+    item.style.position =
+      "fixed";
+
+    item.style.left =
+      Math.random()*100 + "vw";
+
+    item.style.top =
+      "-30px";
+
+    item.style.fontSize =
+      (18 + Math.random()*20) + "px";
+
+    item.style.zIndex = "100";
+
+    document.body.appendChild(item);
+
+    const animation =
+      item.animate(
+
+        [
+          {
+            transform:"translateY(0) rotate(0)",
+            opacity:1
+          },
+          {
+            transform:
+              "translateY(110vh) rotate(600deg)",
+            opacity:0
+          }
+        ],
+
+        {
+          duration:
+            1800 + Math.random()*1800,
+          easing:"ease-out"
+        }
+
+      );
+
+    animation.finished.then(()=>{
+      item.remove();
+    });
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
